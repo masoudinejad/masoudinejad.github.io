@@ -44,7 +44,7 @@ function SiteNav({ current }) {
         <NavSpacer />
         <NavActions>
           <span className="pf-nav-lang"><LangToggle /></span>
-          <ThemeToggle />
+          <span className="pf-nav-theme"><ThemeToggle /></span>
           <span className="pf-nav-contact">
             <Button size="sm" variant="primary"
               onClick={home ? scrollTo('contact') : () => { window.location.href = 'index.html#contact'; }}>

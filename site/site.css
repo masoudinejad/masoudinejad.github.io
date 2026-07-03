@@ -218,7 +218,7 @@ body.tw-hide-badge .pf-portrait-badge { display: none; }
 }
 
 @media (max-width: 850px) {
-  .mm-navbar__links, .pf-nav-contact, .pf-nav-lang { display: none; }
+  .mm-navbar__links, .pf-nav-contact, .pf-nav-lang, .pf-nav-theme { display: none; }
   .pf-hamburger { display: flex; }
 }
 @media (max-width: 700px) {
