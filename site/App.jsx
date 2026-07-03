@@ -7,7 +7,7 @@ const scrollTo = (id) => (e) => {
   if (e) e.preventDefault();
   const el = document.getElementById(id);
   if (el) {
-    const top = el.getBoundingClientRect().top + window.pageYOffset - 72;
+    const top = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 72);
     window.scrollTo({ top, behavior: 'smooth' });
   }
 };
