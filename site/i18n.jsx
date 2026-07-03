@@ -120,7 +120,7 @@ const TRANSLATIONS = {
     },
     downloads: {
       eyebrow: 'Downloads', title: 'Dateien & Dokumente',
-      sub: 'Lebenslauf, öffentlicher Schlüssel für verschlüsselte Kommunikation und Zertifikate. Alle Dateien werden wie besehen bereitgestellt.',
+      sub: 'Lebenslauf, öffentlicher Schlüssel für verschlüsselte Kommunikation und Zertifikate. Alle Dateien werden ohne Gewähr bereitgestellt.',
       cats: {
         'CV & Résumé': 'Lebenslauf', 'Cryptography': 'Kryptographie',
         'Academic': 'Akademisch', 'Soft skills': 'Soziale Kompetenzen',
