@@ -4,6 +4,7 @@
 
 // Initialise from localStorage
 window.LANG = localStorage.getItem('lang') || 'en';
+document.documentElement.lang = window.LANG;
 
 const TRANSLATIONS = {
   en: {
@@ -168,6 +169,7 @@ function LangToggle() {
     const next = lang === 'en' ? 'de' : 'en';
     window.LANG = next;
     localStorage.setItem('lang', next);
+    document.documentElement.lang = next;
     window.dispatchEvent(new Event('langchange'));
   }
   return (
