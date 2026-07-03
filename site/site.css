@@ -14,19 +14,7 @@ body { margin: 0; }
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-lg);
   color: var(--text-muted);
-}
-.pf-headshot::part(frame) {
-  background:
-    radial-gradient(125% 125% at 78% 6%, var(--ocean-300), transparent 55%),
-    radial-gradient(120% 120% at 14% 96%, var(--moss-300), transparent 52%),
-    var(--bg-sunken);
-}
-.pf-headshot::part(empty) { color: var(--text-secondary); font-family: var(--font-mono); letter-spacing: var(--tracking-wide); }
-[data-theme="dark"] .pf-headshot::part(frame) {
-  background:
-    radial-gradient(125% 125% at 78% 6%, rgb(66 144 179 / 0.55), transparent 56%),
-    radial-gradient(120% 120% at 14% 96%, rgb(83 125 65 / 0.48), transparent 52%),
-    var(--bg-sunken);
+  object-fit: cover;
 }
 .pf-portrait-badge { position: absolute; left: var(--space-4); top: var(--space-4); z-index: 2; }
 body.tw-hide-badge .pf-portrait-badge { display: none; }
