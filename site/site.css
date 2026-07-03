@@ -217,9 +217,11 @@ body.tw-hide-badge .pf-portrait-badge { display: none; }
   .pf-contact-links { width: 100%; max-width: 100%; margin-left: 0; }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 850px) {
   .mm-navbar__links, .pf-nav-contact, .pf-nav-lang { display: none; }
   .pf-hamburger { display: flex; }
+}
+@media (max-width: 700px) {
   .pf-hero-grid { grid-template-columns: 1fr; }
   .pf-hero-aside { margin-left: 0; max-width: 100%; flex-direction: row; align-items: flex-start; flex-wrap: wrap; }
 }
