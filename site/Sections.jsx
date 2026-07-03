@@ -39,8 +39,8 @@ function Hero() {
           <aside className="pf-now-card">
             <div className="pf-now-head"><span className="pf-now-dot"></span> {t('now.heading')}</div>
             <dl className="pf-now-list">
-              <div><dt>{t('now.role')}</dt><dd>Senior ML engineer</dd></div>
-              <div><dt>{t('now.at')}</dt><dd>Bosch Center for AI</dd></div>
+              <div><dt>{t('now.role')}</dt><dd>{t('now.roleValue')}</dd></div>
+              <div><dt>{t('now.at')}</dt><dd>{t('now.atValue')}</dd></div>
             </dl>
           </aside>
         </div>

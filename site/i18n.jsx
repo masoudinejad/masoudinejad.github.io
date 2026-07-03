@@ -26,7 +26,7 @@ const TRANSLATIONS = {
       metaPhd: 'PhD, TU Dortmund',
       metaPubs: 'publications',
     },
-    now: { heading: 'Currently', role: 'Role', at: 'At' },
+    now: { heading: 'Currently', role: 'Role', at: 'At', roleValue: 'Senior ML engineer', atValue: 'Bosch Center for AI' },
     about: { eyebrow: 'About', title: 'A short introduction' },
     experience: {
       eyebrow: 'Roles', title: "Where I've worked",
@@ -93,7 +93,7 @@ const TRANSLATIONS = {
       metaPhd: 'Promotion, TU Dortmund',
       metaPubs: 'Publikationen',
     },
-    now: { heading: 'Aktuell', role: 'Position', at: 'Bei' },
+    now: { heading: 'Aktuell', role: 'Position', at: 'Bei', roleValue: 'Senior-ML-Ingenieur', atValue: 'Bosch Center for AI' },
     about: { eyebrow: 'Über mich', title: 'Kurzvorstellung' },
     experience: {
       eyebrow: 'Stationen', title: 'Meine Berufsstationen',
