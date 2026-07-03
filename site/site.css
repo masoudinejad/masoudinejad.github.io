@@ -244,7 +244,7 @@ body.tw-hide-badge .pf-portrait-badge { display: none; }
 .dl-list-item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--border-subtle); }
 .dl-list-item:last-child { border-bottom: none; }
 .dl-list-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.dl-list-name { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dl-list-name { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--text-primary); }
 .dl-list-issuer { font-size: var(--text-xs); color: var(--text-muted); font-family: var(--font-mono); }
 .dl-list-actions { display: flex; align-items: center; gap: var(--space-4); flex-shrink: 0; }
 .dl-group-label { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted); padding: var(--space-3) var(--space-5) var(--space-2); background: var(--surface-inset); border-bottom: 1px solid var(--border-subtle); }

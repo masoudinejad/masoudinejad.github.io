@@ -48,7 +48,7 @@ function DownloadListItem({ item }) {
   return (
     <div className="dl-list-item">
       <div className="dl-list-main">
-        <span className="dl-list-name">{item.name}</span>
+        <span className="dl-list-name" title={item.name}>{item.name}</span>
         <span className="dl-list-issuer">
           {item.issuer}{item.year ? ' · ' + item.year : ''}{item.type ? ' · ' + item.type : ''}
         </span>
