@@ -87,8 +87,8 @@
   /* Text */
   --text-primary:   var(--stone-900);
   --text-secondary: var(--stone-600);
-  --text-muted:     var(--stone-500);
-  --text-faint:     var(--stone-400);
+  --text-muted:     var(--stone-600);
+  --text-faint:     var(--stone-500);
   --text-on-accent: #ffffff;
   --text-link:      var(--ocean-600);
 
