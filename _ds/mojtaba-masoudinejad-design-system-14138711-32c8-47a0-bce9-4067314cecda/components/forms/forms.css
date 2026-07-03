@@ -43,7 +43,7 @@
 .mm-btn--block { display: flex; width: 100%; }
 
 /* variants */
-.mm-btn--primary { background: var(--accent); color: var(--text-on-accent); box-shadow: var(--shadow-xs); }
+.mm-btn--primary { background: var(--accent-solid); color: var(--text-on-accent); box-shadow: var(--shadow-xs); }
 .mm-btn--primary:hover { background: var(--accent-hover); }
 .mm-btn--primary:active { background: var(--accent-active); }
 

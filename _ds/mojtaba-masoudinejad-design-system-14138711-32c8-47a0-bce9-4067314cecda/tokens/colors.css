@@ -94,6 +94,7 @@
 
   /* Primary accent (ocean) */
   --accent:         var(--ocean-500);
+  --accent-solid:   var(--ocean-500);
   --accent-hover:   var(--ocean-600);
   --accent-active:  var(--ocean-700);
   --accent-soft:    var(--ocean-50);
@@ -142,6 +143,7 @@
   --text-link:      var(--ocean-300);
 
   --accent:         var(--ocean-400);
+  --accent-solid:   var(--ocean-600);
   --accent-hover:   var(--ocean-300);
   --accent-active:  var(--ocean-200);
   --accent-soft:    rgb(42 111 147 / 0.16);

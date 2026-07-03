@@ -90,7 +90,7 @@ body.tw-hide-badge .pf-portrait-badge { display: none; }
   transition: all var(--dur-fast) var(--ease-out);
 }
 .pf-chip:hover { border-color: var(--border-strong); color: var(--text-primary); }
-.pf-chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); }
+.pf-chip.is-active { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--text-on-accent); }
 .pf-chip-count { font-family: var(--font-mono); font-size: var(--text-2xs); opacity: 0.85; font-variant-numeric: tabular-nums; }
 .pf-chip.is-active .pf-chip-count { opacity: 1; }
 
