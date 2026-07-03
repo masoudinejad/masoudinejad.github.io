@@ -102,7 +102,7 @@ const EDUCATION = [
     when: 'MSc · 2011',
     degree: 'Automation & Robotics',
     org: 'TU Dortmund University, Germany',
-    detail: 'Optimization of shuttle-robot management in a SABIC high-rise warehouse.',
+    detail: 'Optimization of shuttle robots management in a SABIC high rise warehouse.',
     advisors: 'Prof. ten Hompel · E. Hornung · Dr. S. Feldhorst',
   },
   {
