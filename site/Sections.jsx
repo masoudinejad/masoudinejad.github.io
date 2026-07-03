@@ -15,7 +15,7 @@ function Hero() {
               <strong>Mojtaba Masoudinejad</strong> <span className="pf-farsi">(مجتبی مسعودی نژاد)</span>,
               {window.LANG === 'de' ? ' bekannt als ' : ' known as '}
               <strong>Moji</strong>, {t('hero.bio1a')}{' '}
-              <a href="https://www.bosch-ai.com" target="_blank" rel="noreferrer">Bosch Center for Artificial Intelligence</a>{' '}
+              <a href="https://www.bosch.com/research/bcai/" target="_blank" rel="noreferrer">Bosch Center for Artificial Intelligence</a>{' '}
               {t('hero.bio1b')}{' '}
               <a href="https://en.wikipedia.org/wiki/Dezful" target="_blank" rel="noreferrer">Dezful</a>,{' '}
               {t('hero.bio1c')}
