@@ -45,9 +45,9 @@ function Publications() {
         </a>
       </div>
 
-      <div className="pf-filterbar" role="tablist" aria-label="Filter publications by type">
+      <div className="pf-filterbar" role="group" aria-label="Filter publications by type">
         {TYPE_ORDER.filter((t) => t === 'All' || counts[t]).map((t) => (
-          <button key={t} role="tab" aria-selected={filter === t}
+          <button key={t} aria-pressed={filter === t}
             className={'pf-chip' + (filter === t ? ' is-active' : '')}
             onClick={() => setFilter(t)}>
             {TYPE_LABEL[t]} <span className="pf-chip-count">{counts[t] || 0}</span>
