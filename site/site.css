@@ -44,7 +44,7 @@ body.tw-hide-badge .pf-portrait-badge { display: none; }
 .pf-prose a { color: var(--text-link); text-decoration: none; border-bottom: 1px solid var(--accent-border); transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 .pf-prose a:hover { color: var(--accent-hover); border-color: var(--accent); }
 .pf-prose em { color: var(--text-secondary); }
-.pf-farsi { font-size: 1.05em; color: var(--text-secondary); }
+.pf-farsi { font-size: 1.05em; color: var(--text-secondary); white-space: nowrap; unicode-bidi: isolate; }
 
 .pf-now-card {
   position: sticky; top: calc(4rem + var(--space-6));
