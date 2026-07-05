@@ -30,8 +30,8 @@ const POSITIONS = [
     place: 'Renningen, Germany · Robert Bosch GmbH',
     now: true,
     bullets: [
-      'Delivered ML courses and workshops (Classical ML, Deep Learning, Resource-Aware AI), consistently achieving 4.5/5 ratings',
-      'Mentored and consulted on 25+ ML projects, resulting in 12 successful deployments',
+      'Delivered ML courses and workshops (Classical ML, Deep Learning, Resource-Aware AI)',
+      'Mentored and consulted on 25+ ML projects',
       'Developed and maintained 3 AI demonstrators integrated into training programs and workshops',
       'Designed and deployed a Retrieval-Augmented Generation system for training quality management',
     ],
