@@ -1,15 +1,21 @@
 // ============================================================
 // Sections — Hero, Experience, Education, Awards, Teaching, Skills
 // ============================================================
-const NS_SEC = window.MojtabaMasoudinejadDesignSystem_141387;
 
 function Hero() {
   useLang();
+  const pubCount = window.PUBLICATIONS ? window.PUBLICATIONS.length : 0;
   return (
-    <header className="pf-hero" id="top">
+    <header className="pf-hero pf-has-wave" id="top">
+      <FieldNotesWave seed={95} />
       <div className="pf-container pf-hero-grid">
         <div id="about">
           <span className="pf-eyebrow"><Icon name="flask" /> {t('hero.eyebrow')}</span>
+          <h1>Mojtaba Masoudinejad</h1>
+          <div className="rule-dot-mark pf-hero-rule" aria-hidden="true">
+            <span className="blue-rule" />
+            <span className="blue-dot" />
+          </div>
           <div className="pf-prose pf-hero-prose">
             <p>
               <strong>Mojtaba Masoudinejad</strong> <span className="pf-farsi">(مجتبی مسعودی نژاد)</span>,
@@ -28,15 +34,22 @@ function Hero() {
           <div className="pf-hero-meta">
             <span><Icon name="map-pin" /> {t('hero.metaLocation')}</span>
             <span><Icon name="graduation-cap" /> {t('hero.metaPhd')}</span>
-            <span><Icon name="book-open" /> {window.PUBLICATIONS ? window.PUBLICATIONS.length + ' ' + t('hero.metaPubs') : '35 ' + t('hero.metaPubs')}</span>
+            {pubCount > 0 && <span><Icon name="book-open" /> {pubCount} {t('hero.metaPubs')}</span>}
           </div>
         </div>
         <div className="pf-hero-aside">
           <div className="pf-portrait-wrap">
-            <img className="pf-headshot" src="uploads/headshot.webp" alt="Mojtaba Masoudinejad" />
+            <img
+              className="pf-headshot"
+              src="uploads/headshot.webp"
+              alt="Mojtaba Masoudinejad"
+              width="738"
+              height="738"
+              fetchPriority="high"
+            />
           </div>
           <aside className="pf-now-card">
-            <div className="pf-now-head"><span className="pf-now-dot"></span> {t('now.heading')}</div>
+            <div className="pf-now-head"><span className="pf-now-dot" aria-hidden="true" /> {t('now.heading')}</div>
             <dl className="pf-now-list">
               <div><dt>{t('now.role')}</dt><dd>{t('now.roleValue')}</dd></div>
               <div><dt>{t('now.at')}</dt><dd>{t('now.atValue')}</dd></div>
@@ -60,12 +73,12 @@ function Experience() {
       </div>
       <div className="pf-timeline">
         {window.POSITIONS.map((p) => (
-          <div className="pf-entry" key={p.role + p.when}>
+          <div className={'pf-entry' + (p.now ? ' is-active' : '')} key={p.role + p.when}>
             <div className="pf-entry-when">{p.when}</div>
             <div>
               <div className="pf-entry-role">
                 {p.role}
-                {p.now && <span className="pf-now-pill">Now</span>}
+                {p.now && <span className="pf-now-pill">{t('experience.now')}</span>}
               </div>
               <div className="pf-entry-org">{p.org}</div>
               <div className="pf-entry-desc">{p.place}</div>
@@ -88,7 +101,7 @@ function Awards() {
     <section className="pf-section pf-container" id="awards" style={{ paddingTop: 0 }}>
       <div className="pf-section-head">
         <div>
-          <span className="pf-eyebrow"><Icon name="check" /> {t('experience.awardsEyebrow')}</span>
+          <span className="pf-eyebrow"><Icon name="award" /> {t('experience.awardsEyebrow')}</span>
           <h2 className="pf-section-title">{t('experience.awardsTitle')}</h2>
         </div>
       </div>
