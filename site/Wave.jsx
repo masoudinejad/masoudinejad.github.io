@@ -29,8 +29,15 @@ function generateFieldNotesWaveDots(seed = 95, colors = ['blue', 'blue', 'yellow
     while (i > 0) { f /= base; r += f * (i % base); i = Math.floor(i / base); }
     return r;
   };
-  const inFrame = (x, y) => x >= -28 && x <= 3868 && y >= -28 && y <= 2188;
+  const inFrame = (x, y) => x >= -28 && x <= 3868 && y >= -28 && y <= 2120;
   const stokes = (th, sk = 0.64) => Math.sin(th + sk * Math.sin(th));
+  const smoothstep = (e0, e1, v) => {
+    const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  };
+  // Taper dots smoothly to pinpoint size and zero opacity before the bottom edge
+  // so the wave dissolves into the page without a hard cut or CSS gradient.
+  const edgeFade = (y) => 1 - smoothstep(1480, 2110, y);
 
   const isDefault = seedVal === 95;
   const jitter = (amp) => (isDefault ? 0 : (rand() - 0.5) * 2 * amp);
@@ -112,17 +119,21 @@ function generateFieldNotesWaveDots(seed = 95, colors = ['blue', 'blue', 'yellow
       const y = py + vy * reach + uty * (tangentCurl + (rand() - 0.5) * 32) - uy * (waveDisp + (rand() - 0.5) * 26);
       if (!inFrame(x, y)) continue;
 
+      const fadeY = edgeFade(y);
+      if (fadeY <= 0.02) continue;
+
       const borderProx = Math.max(Math.min(1, Math.max(0, (x - 2450) / 1390)), Math.min(1, Math.max(0, (y - 1400) / 760)));
       const crestMod = 0.76 + 0.24 * (stokes(theta, skew) * 0.5 + 0.5);
-      const r = Math.max(1.2, 1.3 + cornerWeight * 3.9 * crestMod + ridgeBoost * (1.8 + cornerWeight * 5.6) * (0.65 + 0.35 * borderProx) + (rand() - 0.5) * 0.85);
-      const op = Math.min(0.95, 0.22 + cornerWeight * 0.44 + ridgeBoost * 0.32);
+      const baseR = Math.max(1.2, 1.3 + cornerWeight * 3.9 * crestMod + ridgeBoost * (1.8 + cornerWeight * 5.6) * (0.65 + 0.35 * borderProx) + (rand() - 0.5) * 0.85);
+      const r = baseR * (0.18 + 0.82 * Math.pow(fadeY, 0.85));
+      const op = Math.min(0.95, 0.22 + cornerWeight * 0.44 + ridgeBoost * 0.32) * fadeY;
       const colored = activeAnchors.find((a) => a.idx === i);
       dots.push({
         cx: +x.toFixed(1),
         cy: +y.toFixed(1),
-        r: +(colored ? r * 1.24 : r).toFixed(1),
+        r: +(colored ? r * 1.2 : r).toFixed(1),
         fill: colored ? colored.fill : 'var(--fg-3)',
-        op: colored ? 0.94 : +op.toFixed(2),
+        op: +(colored ? 0.94 * fadeY : op).toFixed(2),
       });
     }
   }
@@ -143,13 +154,15 @@ function generateFieldNotesWaveDots(seed = 95, colors = ['blue', 'blue', 'yellow
     const x = px - (vx / vLen) * lift + (tx / tLen) * drift;
     const y = py - (vy / vLen) * lift + (ty / tLen) * drift;
     if (!inFrame(x, y)) continue;
+    const fadeY = edgeFade(y);
+    if (fadeY <= 0.02) continue;
     const fade = Math.max(0, 1 - Math.max(0, lift) / 500);
     dots.push({
       cx: +x.toFixed(1),
       cy: +y.toFixed(1),
-      r: +(1.2 + fade * 2.4).toFixed(1),
+      r: +((1.2 + fade * 2.4) * (0.2 + 0.8 * fadeY)).toFixed(1),
       fill: 'var(--fg-3)',
-      op: +(0.14 + fade * 0.32).toFixed(2),
+      op: +((0.14 + fade * 0.32) * fadeY).toFixed(2),
     });
   }
 
