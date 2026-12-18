@@ -32,7 +32,7 @@ const POSITIONS = [
     now: true,
     bullets: [
       'Delivered ML courses and workshops (Classical ML, Deep Learning, Resource-Aware AI)',
-      'Mentored and consulted on 25+ ML projects',
+      'Mentored and consulted on 40+ ML projects',
       'Developed and maintained 3 AI demonstrators integrated into training programs and workshops',
       'Designed and deployed a Retrieval-Augmented Generation system for training quality management',
     ],
