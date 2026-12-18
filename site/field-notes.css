@@ -429,6 +429,14 @@ button { font-family: inherit; }
   z-index: 0;
 }
 
+@media (max-width: 680px) {
+  .slide-bg-wave {
+    top: auto;
+    height: 220px;
+    opacity: 0.35;
+  }
+}
+
 /* ============================================================
    Overrides for _ds components (flat, no blur, no shadow glow)
    ============================================================ */

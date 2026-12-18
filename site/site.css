@@ -349,13 +349,15 @@
   padding: var(--space-4) var(--space-3);
   margin-inline: calc(var(--space-3) * -1);
   border-top: var(--stroke-quiet) solid var(--line);
-  border-radius: var(--r-m);
+  border-radius: 0;
   text-decoration: none;
   color: inherit;
-  transition: background var(--dur-fast) var(--ease);
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 .pf-pub-item.is-link:hover {
   background: var(--bg-raised);
+  border-top-color: transparent;
+  border-radius: var(--r-m);
 }
 .pf-pub-main { min-width: 0; }
 .pf-pub-title {
