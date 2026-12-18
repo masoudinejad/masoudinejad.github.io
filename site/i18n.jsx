@@ -2,15 +2,29 @@
 // i18n — translations, t(), useLang(), LangToggle
 // ============================================================
 
-// Initialise from localStorage
-window.LANG = localStorage.getItem('lang') || 'en';
+function readStoredLang() {
+  try {
+    const v = localStorage.getItem('lang');
+    return v === 'de' ? 'de' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+window.LANG = readStoredLang();
 document.documentElement.lang = window.LANG;
 
 const TRANSLATIONS = {
   en: {
+    skipToContent: 'Skip to main content',
     nav: {
       about: 'About', experience: 'Experience', publications: 'Publications',
       downloads: 'Downloads', contact: 'Contact',
+      toggleMenu: 'Toggle navigation menu',
+      mobileMenu: 'Mobile navigation',
+      switchLang: 'Switch language to German',
+      switchToLight: 'Switch to light theme',
+      switchToDark: 'Switch to dark theme',
     },
     hero: {
       eyebrow: 'Senior ML engineer · Bosch Center for AI',
@@ -29,7 +43,7 @@ const TRANSLATIONS = {
     now: { heading: 'Currently', role: 'Role', at: 'At', roleValue: 'Senior ML engineer', atValue: 'Bosch Center for AI' },
     about: { eyebrow: 'About', title: 'A short introduction' },
     experience: {
-      eyebrow: 'Roles', title: "Where I've worked",
+      eyebrow: 'Roles', title: "Where I've worked", now: 'Now',
       awardsEyebrow: 'Honours', awardsTitle: 'Awards & recognition',
       teachingEyebrow: 'Teaching', teachingTitle: 'Courses & laboratories',
       eduEyebrow: 'Education', eduTitle: 'Where I studied',
@@ -45,6 +59,17 @@ const TRANSLATIONS = {
       eyebrow: 'Publications', title: 'Papers, datasets & reports',
       sub: 'A complete record — journals, conference papers, open datasets, theses and technical reports.',
       scholar: 'Google Scholar',
+      filterLabel: 'Filter publications by type',
+      showing: 'Showing',
+      entries: 'entries',
+      types: {
+        All: 'All', Journal: 'Journals', Conference: 'Conferences',
+        Chapter: 'Chapters', Dataset: 'Datasets', Report: 'Reports', Thesis: 'Theses',
+      },
+      typeSingular: {
+        Journal: 'Journal', Conference: 'Conference',
+        Chapter: 'Chapter', Dataset: 'Dataset', Report: 'Report', Thesis: 'Thesis',
+      },
     },
     pubsPage: {
       eyebrow: 'Publications',
@@ -54,6 +79,10 @@ const TRANSLATIONS = {
     downloads: {
       eyebrow: 'Downloads', title: 'Files & documents',
       sub: 'CV, public key for encrypted communication, and certificates. All files are provided as-is.',
+      keyIdLabel: 'Key ID',
+      copy: 'Copy',
+      copied: 'Copied',
+      copyTitle: 'Copy key ID to clipboard',
       cats: {
         'CV & Résumé': 'CV & Résumé', 'Cryptography': 'Cryptography',
         'Academic': 'Academic', 'Soft skills': 'Soft skills',
@@ -69,15 +98,24 @@ const TRANSLATIONS = {
       teaserSub: 'A decade across Bosch, TU Dortmund, ML2R and ETH Zurich, plus where I studied and the fields I work in.',
       teaserCta: 'View experience',
       teaserRoles: 'research & engineering roles',
+      pubsTeaserTitle: 'publications',
+      pubsTeaserSub: 'Journal articles, conference papers, book chapters, open datasets, technical reports, and theses.',
+      pubsTeaserCta: 'Browse publications',
     },
     verifyLabel: 'Verify',
     downloadLabel: 'Download',
   },
 
   de: {
+    skipToContent: 'Zum Hauptinhalt springen',
     nav: {
       about: 'Über mich', experience: 'Erfahrung', publications: 'Publikationen',
       downloads: 'Downloads', contact: 'Kontakt',
+      toggleMenu: 'Navigationsmenü umschalten',
+      mobileMenu: 'Mobile Navigation',
+      switchLang: 'Sprache auf Englisch umstellen',
+      switchToLight: 'Zum hellen Design wechseln',
+      switchToDark: 'Zum dunklen Design wechseln',
     },
     hero: {
       eyebrow: 'Senior-ML-Ingenieur · Bosch Center for AI',
@@ -96,7 +134,7 @@ const TRANSLATIONS = {
     now: { heading: 'Aktuell', role: 'Position', at: 'Bei', roleValue: 'Senior-ML-Ingenieur', atValue: 'Bosch Center for AI' },
     about: { eyebrow: 'Über mich', title: 'Kurzvorstellung' },
     experience: {
-      eyebrow: 'Stationen', title: 'Meine Berufsstationen',
+      eyebrow: 'Stationen', title: 'Meine Berufsstationen', now: 'Aktuell',
       awardsEyebrow: 'Ehrungen', awardsTitle: 'Auszeichnungen & Anerkennung',
       teachingEyebrow: 'Lehre', teachingTitle: 'Lehrveranstaltungen & Labore',
       eduEyebrow: 'Bildungsweg', eduTitle: 'Mein Bildungsweg',
@@ -110,17 +148,32 @@ const TRANSLATIONS = {
     },
     pubs: {
       eyebrow: 'Publikationen', title: 'Artikel, Datensätze & Berichte',
-      sub: 'Eine vollständige Übersicht — Zeitschriften, Konferenzbeiträge, offene Datensätze, Dissertationen und technische Berichte.',
+      sub: 'Eine vollständige Übersicht — Zeitschriften, Konferenzbeiträge, offene Datensätze, Abschlussarbeiten und technische Berichte.',
       scholar: 'Google Scholar',
+      filterLabel: 'Publikationen nach Typ filtern',
+      showing: 'Angezeigt:',
+      entries: 'Einträge',
+      types: {
+        All: 'Alle', Journal: 'Zeitschriften', Conference: 'Konferenzen',
+        Chapter: 'Buchkapitel', Dataset: 'Datensätze', Report: 'Berichte', Thesis: 'Abschlussarbeiten',
+      },
+      typeSingular: {
+        Journal: 'Zeitschrift', Conference: 'Konferenz',
+        Chapter: 'Kapitel', Dataset: 'Datensatz', Report: 'Bericht', Thesis: 'Abschlussarbeit',
+      },
     },
     pubsPage: {
       eyebrow: 'Publikationen',
       title: 'Artikel, Datensätze & Berichte',
-      sub: 'Eine vollständige Übersicht — Zeitschriften, Konferenzbeiträge, offene Datensätze, Dissertationen und technische Berichte.',
+      sub: 'Eine vollständige Übersicht — Zeitschriften, Konferenzbeiträge, offene Datensätze, Abschlussarbeiten und technische Berichte.',
     },
     downloads: {
       eyebrow: 'Downloads', title: 'Dateien & Dokumente',
       sub: 'Lebenslauf, öffentlicher Schlüssel für verschlüsselte Kommunikation und Zertifikate. Alle Dateien werden ohne Gewähr bereitgestellt.',
+      keyIdLabel: 'Schlüssel-ID',
+      copy: 'Kopieren',
+      copied: 'Kopiert',
+      copyTitle: 'Schlüssel-ID in die Zwischenablage kopieren',
       cats: {
         'CV & Résumé': 'Lebenslauf', 'Cryptography': 'Kryptographie',
         'Academic': 'Akademisch', 'Soft skills': 'Soziale Kompetenzen',
@@ -136,13 +189,15 @@ const TRANSLATIONS = {
       teaserSub: 'Ein Jahrzehnt bei Bosch, TU Dortmund, ML2R und ETH Zürich, plus Bildungsweg und Fachgebiete.',
       teaserCta: 'Erfahrung ansehen',
       teaserRoles: 'Forschungs- & Ingenieurstationen',
+      pubsTeaserTitle: 'Publikationen',
+      pubsTeaserSub: 'Zeitschriftenartikel, Konferenzbeiträge, Buchkapitel, offene Datensätze, technische Berichte und Abschlussarbeiten.',
+      pubsTeaserCta: 'Publikationen ansehen',
     },
     verifyLabel: 'Prüfen',
     downloadLabel: 'Herunterladen',
   },
 };
 
-// Simple key accessor: t('nav.about')
 function t(key) {
   const keys = key.split('.');
   let obj = TRANSLATIONS[window.LANG || 'en'];
@@ -150,7 +205,6 @@ function t(key) {
   return obj != null ? obj : key;
 }
 
-// Hook: subscribes component to language changes
 function useLang() {
   const [lang, setLang] = React.useState(window.LANG || 'en');
   React.useEffect(() => {
@@ -161,20 +215,19 @@ function useLang() {
   return lang;
 }
 
-// Language toggle button for the nav
 function LangToggle() {
   const lang = useLang();
   const { Button } = window.MojtabaMasoudinejadDesignSystem_141387;
   function toggle() {
     const next = lang === 'en' ? 'de' : 'en';
     window.LANG = next;
-    localStorage.setItem('lang', next);
+    try { localStorage.setItem('lang', next); } catch {}
     document.documentElement.lang = next;
     window.dispatchEvent(new Event('langchange'));
   }
   return (
-    <Button variant="secondary" size="sm" onClick={toggle} aria-label="Switch language"
-      style={{ fontFamily: 'var(--font-mono)', letterSpacing: 'var(--tracking-wide)' }}>
+    <Button variant="secondary" size="sm" onClick={toggle} aria-label={t('nav.switchLang')}
+      style={{ fontFamily: 'var(--font-code)', letterSpacing: 'var(--tracking-wide)' }}>
       {lang === 'en' ? 'DE' : 'EN'}
     </Button>
   );

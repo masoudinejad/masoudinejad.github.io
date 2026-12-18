@@ -30,7 +30,8 @@ const MM_ICON_PATHS = {
 
 function Icon({ name, size, className = '', ...rest }) {
   const entry = MM_ICON_PATHS[name];
-  const s = size ? { width: size, height: size } : undefined;
+  const dim = typeof size === 'number' ? size + 'px' : (typeof size === 'string' && /^\d+(\.\d+)?$/.test(size) ? size + 'px' : size);
+  const s = dim ? { width: dim, height: dim } : undefined;
   if (!entry) return <svg className={className} style={s} viewBox="0 0 24 24" aria-hidden="true" {...rest}></svg>;
 
   if (!Array.isArray(entry)) {
