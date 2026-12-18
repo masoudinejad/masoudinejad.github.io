@@ -411,7 +411,6 @@ button { font-family: inherit; }
 .pf-has-wave {
   position: relative;
   overflow: hidden;
-  border-bottom: var(--stroke-quiet) solid var(--line);
 }
 
 .pf-has-wave > :not(.slide-bg-wave) {
