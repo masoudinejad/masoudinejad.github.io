@@ -78,13 +78,9 @@ const TRANSLATIONS = {
     },
     downloads: {
       eyebrow: 'Downloads', title: 'Files & documents',
-      sub: 'CV, public key for encrypted communication, and certificates. All files are provided as-is.',
-      keyIdLabel: 'Key ID',
-      copy: 'Copy',
-      copied: 'Copied',
-      copyTitle: 'Copy key ID to clipboard',
+      sub: 'CV and certificates. All files are provided as-is.',
       cats: {
-        'CV & Résumé': 'CV & Résumé', 'Cryptography': 'Cryptography',
+        'CV & Résumé': 'CV & Résumé',
         'Academic': 'Academic', 'Soft skills': 'Soft skills',
         'Specializations': 'Specializations', 'Courses': 'Courses',
       },
@@ -169,13 +165,9 @@ const TRANSLATIONS = {
     },
     downloads: {
       eyebrow: 'Downloads', title: 'Dateien & Dokumente',
-      sub: 'Lebenslauf, öffentlicher Schlüssel für verschlüsselte Kommunikation und Zertifikate. Alle Dateien werden ohne Gewähr bereitgestellt.',
-      keyIdLabel: 'Schlüssel-ID',
-      copy: 'Kopieren',
-      copied: 'Kopiert',
-      copyTitle: 'Schlüssel-ID in die Zwischenablage kopieren',
+      sub: 'Lebenslauf und Zertifikate. Alle Dateien werden ohne Gewähr bereitgestellt.',
       cats: {
-        'CV & Résumé': 'Lebenslauf', 'Cryptography': 'Kryptographie',
+        'CV & Résumé': 'Lebenslauf',
         'Academic': 'Akademisch', 'Soft skills': 'Soziale Kompetenzen',
         'Specializations': 'Spezialisierungen', 'Courses': 'Kurse',
       },

@@ -1,43 +1,10 @@
 // ============================================================
-// Downloads — CV, PGP key, certificates, courses
+// Downloads — CV, certificates, courses
 // ============================================================
 
 function DownloadTypeBadge({ type }) {
-  const cls = type === 'PDF' ? 'fn-pill fn-pill--blue'
-    : type === 'ASC' ? 'fn-pill fn-pill--teal'
-    : 'fn-pill';
+  const cls = type === 'PDF' ? 'fn-pill fn-pill--blue' : 'fn-pill';
   return <span className={cls}>{type}</span>;
-}
-
-function CopyButton({ text }) {
-  useLang();
-  const [copied, setCopied] = React.useState(false);
-  const timerRef = React.useRef(null);
-
-  React.useEffect(() => () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-  }, []);
-
-  function copy() {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-    navigator.clipboard.writeText(text).then(() => {
-      setCopied(true);
-      if (timerRef.current) clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => setCopied(false), 1800);
-    }).catch(() => {});
-  }
-
-  return (
-    <button
-      type="button"
-      className={'dl-copy-btn' + (copied ? ' is-copied' : '')}
-      onClick={copy}
-      title={t('downloads.copyTitle')}
-    >
-      <Icon name={copied ? 'check' : 'copy'} size={14} />
-      <span>{copied ? t('downloads.copied') : t('downloads.copy')}</span>
-    </button>
-  );
 }
 
 function DownloadCard({ item }) {
@@ -51,15 +18,6 @@ function DownloadCard({ item }) {
       <div className="dl-card-name">{item.name}</div>
       {item.issuer && <div className="dl-card-meta">{item.issuer}</div>}
       {item.desc && <div className="dl-card-desc">{item.desc}</div>}
-      {item.keyId && (
-        <div className="dl-fingerprint">
-          <div className="dl-fingerprint-meta">
-            <span className="dl-fingerprint-label">{t('downloads.keyIdLabel')}</span>
-            <code className="dl-key-id">{item.keyId}</code>
-          </div>
-          <CopyButton text={item.keyId} />
-        </div>
-      )}
       <div className="dl-card-foot">
         <a className="dl-btn" href={item.file} download>
           <Icon name="download" size={15} /> {t('downloadLabel')}
@@ -147,8 +105,8 @@ function DownloadSection({ section }) {
 
 function Downloads() {
   useLang();
-  const featured = window.DOWNLOADS.slice(0, 2);
-  const rest = window.DOWNLOADS.slice(2);
+  const featured = window.DOWNLOADS.slice(0, 1);
+  const rest = window.DOWNLOADS.slice(1);
   return (
     <main id="main-content" className="pf-section pf-container dl-main">
       <div className="dl-featured">

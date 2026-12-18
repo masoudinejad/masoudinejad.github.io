@@ -183,13 +183,6 @@ const DOWNLOADS = [
     ],
   },
   {
-    category: 'Cryptography',
-    icon: 'key',
-    items: [
-      { name: 'PGP Public Key', desc: 'Use to send encrypted email or verify signed files.', keyId: '0xE5C606F3917B21E8', file: 'downloads/keys/masoudinejad-pgp-public.asc', type: 'ASC' },
-    ],
-  },
-  {
     category: 'Academic',
     icon: 'graduation-cap',
     items: [
