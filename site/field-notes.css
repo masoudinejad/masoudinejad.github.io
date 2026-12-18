@@ -146,7 +146,7 @@
   --data-teal:    #42D6B0;
   --data-orange:  #FF8064;
 
-  --wave-opacity: 0.54;
+  --wave-opacity: 0.28;
 
   /* Semantic aliases consumed by site & _ds components */
   --bg-app:          var(--bg);
@@ -220,7 +220,7 @@
   --data-teal:    #00755E;
   --data-orange:  #C4330E;
 
-  --wave-opacity: 0.44;
+  --wave-opacity: 0.24;
 
   --bg-app:          var(--bg);
   --bg-subtle:       var(--bg-raised);
@@ -433,7 +433,7 @@ button { font-family: inherit; }
   .slide-bg-wave {
     top: auto;
     height: 220px;
-    opacity: 0.35;
+    opacity: 0.2;
   }
 }
 
@@ -444,8 +444,13 @@ button { font-family: inherit; }
   background: var(--bg);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border-bottom: var(--stroke-quiet) solid var(--line);
+  border-bottom: var(--stroke-quiet) solid transparent;
   box-shadow: none;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.mm-navbar.is-scrolled {
+  border-bottom-color: var(--line);
 }
 
 .mm-navbar__brand {

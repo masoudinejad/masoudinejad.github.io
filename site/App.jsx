@@ -83,6 +83,14 @@ function SiteNav({ current }) {
   const { Navbar, NavLink, NavLinks, NavSpacer, NavActions, Button } = NS_APP;
   const home = current === 'home';
   const [open, setOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   React.useEffect(() => {
     if (!open) return;
@@ -99,7 +107,7 @@ function SiteNav({ current }) {
   return (
     <React.Fragment>
       <a className="skip-link" href="#main-content">{t('skipToContent')}</a>
-      <Navbar brand={<Brand home={home} />}>
+      <Navbar brand={<Brand home={home} />} className={scrolled ? 'is-scrolled' : ''}>
         <NavLinks>
           <NavLink active={home} {...(home ? { href: '#about', onClick: scrollToSection('about') } : { href: 'index.html#about' })}>{t('nav.about')}</NavLink>
           <NavLink href="experience.html" active={current === 'experience'}>{t('nav.experience')}</NavLink>
