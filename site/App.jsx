@@ -1,7 +1,6 @@
 // ============================================================
 // App shell — sticky nav, synced theme toggle, contact, footer
 // ============================================================
-const NS_APP = window.MojtabaMasoudinejadDesignSystem_141387;
 const THEME_KEY = 'mm-theme';
 
 function getCurrentTheme() {
@@ -80,7 +79,6 @@ function Brand({ home }) {
 // Shared sticky nav. current ∈ 'home' | 'experience' | 'pubs' | 'downloads'
 function SiteNav({ current }) {
   useLang();
-  const { Navbar, NavLink, NavLinks, NavSpacer, NavActions, Button } = NS_APP;
   const home = current === 'home';
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
@@ -107,22 +105,23 @@ function SiteNav({ current }) {
   return (
     <React.Fragment>
       <a className="skip-link" href="#main-content">{t('skipToContent')}</a>
-      <Navbar brand={<Brand home={home} />} className={scrolled ? 'is-scrolled' : ''}>
-        <NavLinks>
-          <NavLink active={home} {...(home ? { href: '#about', onClick: scrollToSection('about') } : { href: 'index.html#about' })}>{t('nav.about')}</NavLink>
-          <NavLink href="experience.html" active={current === 'experience'}>{t('nav.experience')}</NavLink>
-          <NavLink href="publications.html" active={current === 'pubs'}>{t('nav.publications')}</NavLink>
-          <NavLink href="downloads.html" active={current === 'downloads'}>{t('nav.downloads')}</NavLink>
-        </NavLinks>
-        <NavSpacer />
-        <NavActions>
+      <nav className={'mm-navbar' + (scrolled ? ' is-scrolled' : '')}>
+        <Brand home={home} />
+        <div className="mm-navbar__links">
+          <a className={'mm-navlink' + (home ? ' mm-navlink--active' : '')} {...(home ? { href: '#about', onClick: scrollToSection('about') } : { href: 'index.html#about' })}>{t('nav.about')}</a>
+          <a className={'mm-navlink' + (current === 'experience' ? ' mm-navlink--active' : '')} href="experience.html">{t('nav.experience')}</a>
+          <a className={'mm-navlink' + (current === 'pubs' ? ' mm-navlink--active' : '')} href="publications.html">{t('nav.publications')}</a>
+          <a className={'mm-navlink' + (current === 'downloads' ? ' mm-navlink--active' : '')} href="downloads.html">{t('nav.downloads')}</a>
+        </div>
+        <div className="mm-navbar__spacer" />
+        <div className="mm-navbar__actions">
           <span className="pf-nav-lang"><LangToggle /></span>
           <span className="pf-nav-theme"><SiteThemeToggle /></span>
           <span className="pf-nav-contact">
-            <Button size="sm" variant="primary"
+            <button type="button" className="mm-btn mm-btn--primary"
               onClick={home ? scrollToSection('contact') : () => { window.location.href = 'index.html#contact'; }}>
               {t('nav.contact')}
-            </Button>
+            </button>
           </span>
           <button
             type="button"
@@ -135,8 +134,8 @@ function SiteNav({ current }) {
           >
             <span /><span /><span />
           </button>
-        </NavActions>
-      </Navbar>
+        </div>
+      </nav>
       {open && (
         <nav id="mobile-nav" className="pf-mobile-nav" aria-label={t('nav.mobileMenu')} onPointerDown={(e) => e.stopPropagation()}>
           <a className={'pf-mobile-link' + (home ? ' is-active' : '')}

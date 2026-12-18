@@ -209,7 +209,6 @@ function useLang() {
 
 function LangToggle() {
   const lang = useLang();
-  const { Button } = window.MojtabaMasoudinejadDesignSystem_141387;
   function toggle() {
     const next = lang === 'en' ? 'de' : 'en';
     window.LANG = next;
@@ -218,10 +217,9 @@ function LangToggle() {
     window.dispatchEvent(new Event('langchange'));
   }
   return (
-    <Button variant="secondary" size="sm" onClick={toggle} aria-label={t('nav.switchLang')}
-      style={{ fontFamily: 'var(--font-code)', letterSpacing: 'var(--tracking-wide)' }}>
+    <button type="button" className="mm-btn mm-btn--secondary mm-btn--mono" onClick={toggle} aria-label={t('nav.switchLang')}>
       {lang === 'en' ? 'DE' : 'EN'}
-    </Button>
+    </button>
   );
 }
 
