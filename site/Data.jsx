@@ -19,6 +19,7 @@ const FIELDS = [
   'Energy harvesting',
   'Photovoltaic energy',
   'Computer vision & image processing',
+  '3D printing',
 ];
 
 // Combined career timeline
@@ -123,7 +124,7 @@ const AWARDS = [
 const SKILLS = [
   { category: 'Programming', items: ['Python', 'MATLAB', 'Bash', 'C/C++', 'Assembly', 'Siemens S7'] },
   { category: 'Frameworks', items: ['Scikit-learn', 'Keras', 'TensorFlow', 'PyTorch', 'ONNX', 'TVM', 'MLflow', 'OpenCV'] },
-  { category: 'Tools', items: ['Git', 'Docker', 'AutoCAD', 'Simulink/Simscape'] },
+  { category: 'Tools', items: ['Git', 'Docker', 'AutoCAD', 'Autodesk Fusion', 'Simulink/Simscape'] },
   { category: 'Languages', items: ['Farsi (native)', 'English (fluent)', 'German (advanced)'] },
 ];
 
