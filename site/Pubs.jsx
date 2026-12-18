@@ -1,12 +1,16 @@
 // ============================================================
 // Publications — filter chips + grouped by year
+// Type pills follow Field Notes series order:
+//   blue → yellow → teal → orange → purple (+ dashed neutral)
 // ============================================================
-const NS_PUB = window.MojtabaMasoudinejadDesignSystem_141387;
-
 const TYPE_ORDER = ['All', 'Journal', 'Conference', 'Chapter', 'Dataset', 'Report', 'Thesis'];
-const TYPE_LABEL = {
-  All: 'All', Journal: 'Journals', Conference: 'Conferences',
-  Chapter: 'Chapters', Dataset: 'Datasets', Report: 'Reports', Thesis: 'Theses',
+const TYPE_PILL_CLASS = {
+  Journal: 'fn-pill--blue',
+  Dataset: 'fn-pill--yellow',
+  Conference: 'fn-pill--teal',
+  Report: 'fn-pill--orange',
+  Chapter: 'fn-pill--purple',
+  Thesis: 'fn-pill--dashed',
 };
 
 function Publications() {
@@ -22,7 +26,6 @@ function Publications() {
 
   const shown = filter === 'All' ? all : all.filter((p) => p.type === filter);
 
-  // group by year, descending
   const groups = React.useMemo(() => {
     const map = new Map();
     shown.forEach((p) => {
@@ -34,25 +37,23 @@ function Publications() {
 
   return (
     <section className="pf-section pf-container" id="publications">
-      <div className="pf-section-head">
-        <div>
-          <span className="pf-eyebrow"><Icon name="book-open" /> {t('pubs.eyebrow')}</span>
-          <h2 className="pf-section-title">{t('pubs.title')}</h2>
-          <p className="pf-section-sub">{t('pubs.sub')}</p>
+      <div className="pf-filter-row">
+        <div className="pf-filterbar" role="group" aria-label={t('pubs.filterLabel')}>
+          {TYPE_ORDER.filter((type) => type === 'All' || counts[type]).map((type) => (
+            <button
+              type="button"
+              key={type}
+              aria-pressed={filter === type}
+              className={'pf-chip' + (filter === type ? ' is-active' : '')}
+              onClick={() => setFilter(type)}
+            >
+              {t('pubs.types.' + type)} <span className="pf-chip-count">{counts[type] || 0}</span>
+            </button>
+          ))}
         </div>
-        <a className="pf-scholar-link" href={window.SOCIAL.scholar} target="_blank" rel="noreferrer">
-          {t('pubs.scholar')} <Icon name="arrow-up-right" />
-        </a>
-      </div>
-
-      <div className="pf-filterbar" role="group" aria-label="Filter publications by type">
-        {TYPE_ORDER.filter((t) => t === 'All' || counts[t]).map((t) => (
-          <button key={t} aria-pressed={filter === t}
-            className={'pf-chip' + (filter === t ? ' is-active' : '')}
-            onClick={() => setFilter(t)}>
-            {TYPE_LABEL[t]} <span className="pf-chip-count">{counts[t] || 0}</span>
-          </button>
-        ))}
+        <span className="pf-sr-only" aria-live="polite">
+          {t('pubs.showing')} {shown.length} {t('pubs.entries')}
+        </span>
       </div>
 
       <div className="pf-pub-groups">
@@ -61,6 +62,8 @@ function Publications() {
             <div className="pf-pub-year">{year}</div>
             <div className="pf-pub-list">
               {items.map((p, i) => {
+                const pillClass = 'fn-pill ' + (TYPE_PILL_CLASS[p.type] || '');
+                const typeLabel = t('pubs.typeSingular.' + p.type) || p.type;
                 const inner = (
                   <React.Fragment>
                     <div className="pf-pub-main">
@@ -69,14 +72,14 @@ function Publications() {
                       <div className="pf-pub-venue">{p.venue}</div>
                     </div>
                     <div className="pf-pub-side">
-                      <span className={'pf-pub-type pf-type-' + p.type.toLowerCase()}>{p.type}</span>
+                      <span className={pillClass}>{typeLabel}</span>
                       {p.link && <span className="pf-pub-go"><Icon name="arrow-up-right" /></span>}
                     </div>
                   </React.Fragment>
                 );
                 return p.link
-                  ? <a className="pf-pub-item is-link" href={p.link} target="_blank" rel="noreferrer" key={i}>{inner}</a>
-                  : <div className="pf-pub-item" key={i}>{inner}</div>;
+                  ? <a className="pf-pub-item is-link" href={p.link} target="_blank" rel="noreferrer" key={p.title + i}>{inner}</a>
+                  : <div className="pf-pub-item" key={p.title + i}>{inner}</div>;
               })}
             </div>
           </div>

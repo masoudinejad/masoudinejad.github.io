@@ -3,22 +3,39 @@
 // ============================================================
 
 function DownloadTypeBadge({ type }) {
-  const colors = { PDF: 'var(--ocean-500)', ASC: 'var(--moss-500)', default: 'var(--stone-400)' };
-  return <span className="dl-type-badge" style={{ color: colors[type] || colors.default }}>{type}</span>;
+  const cls = type === 'PDF' ? 'fn-pill fn-pill--blue'
+    : type === 'ASC' ? 'fn-pill fn-pill--teal'
+    : 'fn-pill';
+  return <span className={cls}>{type}</span>;
 }
 
 function CopyButton({ text }) {
+  useLang();
   const [copied, setCopied] = React.useState(false);
+  const timerRef = React.useRef(null);
+
+  React.useEffect(() => () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+  }, []);
+
   function copy() {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    });
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 1800);
+    }).catch(() => {});
   }
+
   return (
-    <button className="dl-copy-btn" onClick={copy} title="Copy to clipboard">
-      <Icon name={copied ? 'check' : 'copy'} size="14" />
-      {copied ? 'Copied' : 'Copy'}
+    <button
+      type="button"
+      className={'dl-copy-btn' + (copied ? ' is-copied' : '')}
+      onClick={copy}
+      title={t('downloads.copyTitle')}
+    >
+      <Icon name={copied ? 'check' : 'copy'} size={14} />
+      <span>{copied ? t('downloads.copied') : t('downloads.copy')}</span>
     </button>
   );
 }
@@ -34,9 +51,18 @@ function DownloadCard({ item }) {
       <div className="dl-card-name">{item.name}</div>
       {item.issuer && <div className="dl-card-meta">{item.issuer}</div>}
       {item.desc && <div className="dl-card-desc">{item.desc}</div>}
+      {item.keyId && (
+        <div className="dl-fingerprint">
+          <div className="dl-fingerprint-meta">
+            <span className="dl-fingerprint-label">{t('downloads.keyIdLabel')}</span>
+            <code className="dl-key-id">{item.keyId}</code>
+          </div>
+          <CopyButton text={item.keyId} />
+        </div>
+      )}
       <div className="dl-card-foot">
         <a className="dl-btn" href={item.file} download>
-          <Icon name="download" size="15" />{t('downloadLabel')}
+          <Icon name="download" size={15} /> {t('downloadLabel')}
         </a>
       </div>
     </div>
@@ -48,7 +74,7 @@ function DownloadListItem({ item }) {
   return (
     <div className="dl-list-item">
       <div className="dl-list-main">
-        <span className="dl-list-name" title={item.name}>{item.name}</span>
+        <span className="dl-list-name">{item.name}</span>
         <span className="dl-list-issuer">
           {item.issuer}{item.year ? ' · ' + item.year : ''}{item.type ? ' · ' + item.type : ''}
         </span>
@@ -60,7 +86,7 @@ function DownloadListItem({ item }) {
           </a>
         )}
         <a className="dl-btn dl-btn--sm" href={item.file} download>
-          <Icon name="download" size="13" />{t('downloadLabel')}
+          <Icon name="download" size={13} /> {t('downloadLabel')}
         </a>
       </div>
     </div>
@@ -72,7 +98,7 @@ function DownloadSection({ section }) {
   const label = t('downloads.cats.' + section.category) || section.category;
   if (section.variant === 'grouped-list') {
     return (
-      <div className="dl-section">
+      <section className="dl-section">
         <div className="dl-section-head">
           <span className="pf-eyebrow"><Icon name={section.icon} /> {label}</span>
         </div>
@@ -86,13 +112,13 @@ function DownloadSection({ section }) {
             </React.Fragment>
           ))}
         </div>
-      </div>
+      </section>
     );
   }
 
   if (section.variant === 'list') {
     return (
-      <div className="dl-section">
+      <section className="dl-section">
         <div className="dl-section-head">
           <span className="pf-eyebrow"><Icon name={section.icon} /> {label}</span>
         </div>
@@ -101,12 +127,12 @@ function DownloadSection({ section }) {
             <DownloadListItem key={item.file + i} item={item} />
           ))}
         </div>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div className="dl-section">
+    <section className="dl-section">
       <div className="dl-section-head">
         <span className="pf-eyebrow"><Icon name={section.icon} /> {label}</span>
       </div>
@@ -115,7 +141,7 @@ function DownloadSection({ section }) {
           <DownloadCard key={item.file + i} item={item} />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -124,7 +150,7 @@ function Downloads() {
   const featured = window.DOWNLOADS.slice(0, 2);
   const rest = window.DOWNLOADS.slice(2);
   return (
-    <main className="pf-section pf-container dl-main">
+    <main id="main-content" className="pf-section pf-container dl-main">
       <div className="dl-featured">
         {featured.map((s) => <DownloadSection key={s.category} section={s} />)}
       </div>
